@@ -31,6 +31,11 @@
       "route": "/graduate-achievements",
       "redirect": "/graduate-achievements.html",
       "statusCode": 301
+    },
+    {
+      "route": "/news-iebs-2026.html",
+      "redirect": "/news-iebs-conclusion-2026.html",
+      "statusCode": 301
     }
   ]
 }
