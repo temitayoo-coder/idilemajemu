@@ -2,5 +2,25 @@
   "globalHeaders": {
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "strict-origin-when-cross-origin"
-  }
+  },
+  "routes": [
+    {
+      "route": "/iebs",
+      "rewrite": "/iebs-access.html"
+    },
+    {
+      "route": "/apply",
+      "rewrite": "/iebs-access.html"
+    },
+    {
+      "route": "/awardees",
+      "redirect": "https://script.google.com/a/~/macros/s/AKfycbymZNMlwQTGDN-zTk3Fm-uFe7xsUEsmnxui54JrafdFcHUGfEoTLxl4_FEL3_UAg_hDQw/exec?view=awardee",
+      "statusCode": 302
+    },
+    {
+      "route": "/track",
+      "redirect": "https://script.google.com/a/~/macros/s/AKfycbymZNMlwQTGDN-zTk3Fm-uFe7xsUEsmnxui54JrafdFcHUGfEoTLxl4_FEL3_UAg_hDQw/exec?view=track",
+      "statusCode": 302
+    }
+  ]
 }
