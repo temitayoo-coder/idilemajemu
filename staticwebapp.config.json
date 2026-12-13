@@ -14,7 +14,7 @@
     },
     {
       "route": "/alumni",
-      "redirect": "https://script.google.com/macros/s/AKfycbwm5t8l6lVpNNjaAREj4CoD5m8TEeOi9PaaenIZHeBVf18kpxM5FZEP2gQGHQ1zwnduHw/exec",
+      "redirect": "https://script.google.com/a/~/macros/s/AKfycbwm5t8l6lVpNNjaAREj4CoD5m8TEeOi9PaaenIZHeBVf18kpxM5FZEP2gQGHQ1zwnduHw/exec",
       "statusCode": 302
     },
     {
