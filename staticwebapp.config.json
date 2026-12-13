@@ -21,6 +21,21 @@
       "route": "/track",
       "redirect": "https://script.google.com/a/~/macros/s/AKfycbymZNMlwQTGDN-zTk3Fm-uFe7xsUEsmnxui54JrafdFcHUGfEoTLxl4_FEL3_UAg_hDQw/exec?view=track",
       "statusCode": 302
+    },
+    {
+      "route": "/news/iebs-graduates-2026",
+      "redirect": "/news-iebs-graduates-2026.html",
+      "statusCode": 301
+    },
+    {
+      "route": "/graduate-achievements",
+      "redirect": "/graduate-achievements.html",
+      "statusCode": 301
+    },
+    {
+      "route": "/news-iebs-2026.html",
+      "redirect": "/news-iebs-conclusion-2026.html",
+      "statusCode": 301
     }
   ]
 }
