@@ -50,17 +50,7 @@
       "statusCode": 301
     },
     {
-      "route": "/donate/",
-      "redirect": "/get-involved.html",
-      "statusCode": 301
-    },
-    {
       "route": "/category/newsletter",
-      "redirect": "/news.html",
-      "statusCode": 301
-    },
-    {
-      "route": "/category/newsletter/",
       "redirect": "/news.html",
       "statusCode": 301
     }
