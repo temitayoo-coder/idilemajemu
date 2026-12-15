@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://idilemajemufoundation.com/sitemap.xml
+Sitemap: https://www.idilemajemufoundation.com/sitemap.xml
