@@ -1,7 +1,9 @@
 {
   "globalHeaders": {
     "X-Content-Type-Options": "nosniff",
-    "Referrer-Policy": "strict-origin-when-cross-origin"
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "X-Frame-Options": "SAMEORIGIN",
+    "Content-Security-Policy": "base-uri 'self'; object-src 'none'; frame-ancestors 'self'"
   },
   "routes": [
     {
@@ -40,6 +42,16 @@
     {
       "route": "/news-iebs-2026.html",
       "redirect": "/news-iebs-conclusion-2026.html",
+      "statusCode": 301
+    },
+    {
+      "route": "/donate",
+      "redirect": "/get-involved.html",
+      "statusCode": 301
+    },
+    {
+      "route": "/category/newsletter",
+      "redirect": "/news.html",
       "statusCode": 301
     }
   ]
