@@ -35,6 +35,11 @@
       "statusCode": 302
     },
     {
+      "route": "/ddms",
+      "redirect": "https://script.google.com/a/macros/idilemajemufoundation.com/s/AKfycbzWt-FMc922Uob2u5qmaAt2L0Jp680rHjj4U2CLRfrH_ZrsI1MUY_oCg-gJyhgmAdzb/exec",
+      "statusCode": 302
+    },
+    {
       "route": "/awardees",
       "redirect": "https://script.google.com/a/~/macros/s/AKfycbymZNMlwQTGDN-zTk3Fm-uFe7xsUEsmnxui54JrafdFcHUGfEoTLxl4_FEL3_UAg_hDQw/exec?view=awardee",
       "statusCode": 302
