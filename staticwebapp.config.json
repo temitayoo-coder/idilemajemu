@@ -40,6 +40,11 @@
       "statusCode": 302
     },
     {
+      "route": "/financial-management",
+      "redirect": "https://script.google.com/a/macros/idilemajemufoundation.com/s/AKfycbyWjxx-yDXGKoDQPQYeleAcAuDOWnzkGp5JcAjkqGoFZvrVOtDHHY5n2tJ1z5Cn1WNU/exec",
+      "statusCode": 302
+    },
+    {
       "route": "/awardees",
       "redirect": "https://script.google.com/a/~/macros/s/AKfycbymZNMlwQTGDN-zTk3Fm-uFe7xsUEsmnxui54JrafdFcHUGfEoTLxl4_FEL3_UAg_hDQw/exec?view=awardee",
       "statusCode": 302
