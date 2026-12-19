@@ -6,7 +6,10 @@ const root='https://www.idilemajemufoundation.com';
 const map=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>{
   assert(m[1].startsWith(root+'/'));return m[1].slice(root.length);
 }).sort();
-const excluded=['iebs-access.html','trustees.html','news-iebs-2026.html'];
+const excluded=['iebs-access.html','trustees.html','news-iebs-2026.html','institutional-management.html','iebs-embed-test.html'];
+for(const f of ['institutional-management.html','iebs-embed-test.html']){
+ assert(/<meta\b[^>]*\bname=["']robots["'][^>]*\bcontent=["']noindex|<meta\b[^>]*\bcontent=["']noindex[^>]*\bname=["']robots["']/i.test(read(f)),f+' must remain noindex');
+}
 const all=fs.readdirSync('.',{recursive:true}).filter(f=>/\.html?$/i.test(f)&&!f.startsWith('.git/'));
 const published=all.filter(f=>!excluded.includes(f)).map(f=>f==='index.html'?'/':'/'+f).sort();
 assert.deepEqual(map,published,'Check sitemap and classify new pages before release. Never list a private page.');
@@ -45,7 +48,7 @@ for(const p of [...map,'/index.html',...map.filter(x=>x.endsWith('.html')).map(x
  assert.equal(t.hits().length,3);assert(!JSON.stringify(t.ctx.dataLayer).includes('private'));
  t.buttons.decline();t.click('/alumni');assert.equal(t.hits().length,3);
 }
-for(const p of [...excluded.map(f=>'/'+f),'/iebs','/apply','/track','/alumni','/awardees','/admin','/missing.html']){
+for(const p of [...excluded.map(f=>'/'+f),'/institutional-management','/iebs-embed-test','/iebs','/apply','/track','/alumni','/awardees','/admin','/missing.html']){
  const t=simulate(p);assert.equal(t.panels.length,0,p);assert.equal(t.scripts.length,0);
 }
 assert.equal(simulate('/','','example.org').panels.length,0);
