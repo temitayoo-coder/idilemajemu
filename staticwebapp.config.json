@@ -16,6 +16,52 @@
       }
     },
     {
+      "route": "/iebs-tracking.html",
+      "headers": {
+        "X-Frame-Options": "DENY",
+        "Content-Security-Policy": "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; frame-src https://script.google.com https://*.googleusercontent.com",
+        "X-Robots-Tag": "noindex, nofollow",
+        "Cache-Control": "no-store"
+      }
+    },
+    {
+      "route": "/academy-portal.html",
+      "headers": {
+        "X-Frame-Options": "DENY",
+        "Content-Security-Policy": "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; frame-src https://script.google.com https://*.googleusercontent.com",
+        "X-Robots-Tag": "noindex, nofollow",
+        "Cache-Control": "no-store"
+      }
+    },
+    {
+      "route": "/alumni-portal.html",
+      "headers": {
+        "X-Frame-Options": "DENY",
+        "Content-Security-Policy": "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; frame-src https://script.google.com https://*.googleusercontent.com",
+        "X-Robots-Tag": "noindex, nofollow",
+        "Cache-Control": "no-store"
+      }
+    },
+    {
+      "route": "/iebs-portal.html",
+      "headers": {
+        "X-Frame-Options": "DENY",
+        "Content-Security-Policy": "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; frame-src https://script.google.com https://*.googleusercontent.com",
+        "X-Robots-Tag": "noindex, nofollow",
+        "Cache-Control": "no-store"
+      }
+    },
+    {
+      "route": "/iebs-portal",
+      "rewrite": "/iebs-portal.html",
+      "headers": {
+        "X-Frame-Options": "DENY",
+        "Content-Security-Policy": "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; frame-src https://script.google.com https://*.googleusercontent.com",
+        "X-Robots-Tag": "noindex, nofollow",
+        "Cache-Control": "no-store"
+      }
+    },
+    {
       "route": "/iebs",
       "rewrite": "/iebs-access.html"
     },
@@ -25,13 +71,23 @@
     },
     {
       "route": "/alumni",
-      "redirect": "https://script.google.com/a/~/macros/s/AKfycbwm5t8l6lVpNNjaAREj4CoD5m8TEeOi9PaaenIZHeBVf18kpxM5FZEP2gQGHQ1zwnduHw/exec",
-      "statusCode": 302
+      "rewrite": "/alumni-portal.html",
+      "headers": {
+        "X-Frame-Options": "DENY",
+        "Content-Security-Policy": "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; frame-src https://script.google.com https://*.googleusercontent.com",
+        "X-Robots-Tag": "noindex, nofollow",
+        "Cache-Control": "no-store"
+      }
     },
     {
       "route": "/academy-portal",
-      "redirect": "https://script.google.com/a/~/macros/s/AKfycbzgJ16x1OnRKAAzek0sb-OAit2GNMRVbHr59JSrud78BCZC3pqTAny4q8Q2RBu0ULpE/exec",
-      "statusCode": 302
+      "rewrite": "/academy-portal.html",
+      "headers": {
+        "X-Frame-Options": "DENY",
+        "Content-Security-Policy": "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; frame-src https://script.google.com https://*.googleusercontent.com",
+        "X-Robots-Tag": "noindex, nofollow",
+        "Cache-Control": "no-store"
+      }
     },
     {
       "route": "/academy-management",
@@ -60,8 +116,13 @@
     },
     {
       "route": "/track",
-      "redirect": "https://script.google.com/a/~/macros/s/AKfycbymZNMlwQTGDN-zTk3Fm-uFe7xsUEsmnxui54JrafdFcHUGfEoTLxl4_FEL3_UAg_hDQw/exec?view=track",
-      "statusCode": 302
+      "rewrite": "/iebs-tracking.html",
+      "headers": {
+        "X-Frame-Options": "DENY",
+        "Content-Security-Policy": "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; frame-src https://script.google.com https://*.googleusercontent.com",
+        "X-Robots-Tag": "noindex, nofollow",
+        "Cache-Control": "no-store"
+      }
     },
     {
       "route": "/news/iebs-graduates-2026",
