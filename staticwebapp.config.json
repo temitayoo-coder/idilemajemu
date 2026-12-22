@@ -123,9 +123,23 @@
       "rewrite": "/iebs-management.html"
     },
     {
+      "route": "/ddms-portal.html",
+      "headers": {
+        "X-Frame-Options": "DENY",
+        "Content-Security-Policy": "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; frame-src https://script.google.com https://*.googleusercontent.com",
+        "X-Robots-Tag": "noindex, nofollow",
+        "Cache-Control": "no-store"
+      }
+    },
+    {
       "route": "/ddms",
-      "redirect": "https://script.google.com/a/macros/idilemajemufoundation.com/s/AKfycbzWt-FMc922Uob2u5qmaAt2L0Jp680rHjj4U2CLRfrH_ZrsI1MUY_oCg-gJyhgmAdzb/exec",
-      "statusCode": 302
+      "rewrite": "/ddms-portal.html",
+      "headers": {
+        "X-Frame-Options": "DENY",
+        "Content-Security-Policy": "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; frame-src https://script.google.com https://*.googleusercontent.com",
+        "X-Robots-Tag": "noindex, nofollow",
+        "Cache-Control": "no-store"
+      }
     },
     {
       "route": "/financial-management.html",
