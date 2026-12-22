@@ -6,8 +6,8 @@ const root='https://www.idilemajemufoundation.com';
 const map=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>{
   assert(m[1].startsWith(root+'/'));return m[1].slice(root.length);
 }).sort();
-const excluded=['iebs-access.html','trustees.html','news-iebs-2026.html','institutional-management.html','iebs-embed-test.html','iebs-portal.html','alumni-portal.html','academy-portal.html','iebs-tracking.html','portal-access-test.html'];
-for(const f of ['institutional-management.html','iebs-embed-test.html','iebs-portal.html','alumni-portal.html','academy-portal.html','iebs-tracking.html','portal-access-test.html']){
+const excluded=['iebs-access.html','trustees.html','news-iebs-2026.html','institutional-management.html','iebs-embed-test.html','iebs-portal.html','alumni-portal.html','academy-portal.html','iebs-tracking.html','portal-access-test.html','iebs-management.html'];
+for(const f of ['institutional-management.html','iebs-embed-test.html','iebs-portal.html','alumni-portal.html','academy-portal.html','iebs-tracking.html','portal-access-test.html','iebs-management.html']){
  assert(/<meta\b[^>]*\bname=["']robots["'][^>]*\bcontent=["']noindex|<meta\b[^>]*\bcontent=["']noindex[^>]*\bname=["']robots["']/i.test(read(f)),f+' must remain noindex');
 }
 const all=fs.readdirSync('.',{recursive:true}).filter(f=>/\.html?$/i.test(f)&&!f.startsWith('.git/'));
