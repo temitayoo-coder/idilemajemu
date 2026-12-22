@@ -1,0 +1,106 @@
+/* Shared Foundation portal entrance. The embedded application owns its UI. */
+:root {
+  color-scheme: light;
+  --navy: #211d70;
+  --ink: #211d36;
+  --paper: #f8f5ef;
+  --gold: #f2be1d;
+  --line: #e2dce6;
+}
+* { box-sizing: border-box; }
+html { min-height: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font: 15px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.portal-toolbar {
+  flex: 0 0 auto;
+  position: relative;
+  background: #fff;
+  border-top: 2px solid var(--gold);
+  border-bottom: 1px solid var(--line);
+}
+.portal-toolbar nav { max-width: 1440px; margin: 0 auto; position: relative; padding: 0 clamp(12px, 3vw, 36px); }
+.portal-return {
+  position: absolute;
+  inset-inline-start: clamp(12px, 3vw, 36px);
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  color: var(--navy);
+  font-weight: 650;
+  text-decoration: none;
+}
+.portal-return img { display: block; width: 22px; height: 29px; object-fit: contain; }
+.portal-return:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.portal-help { min-height: 46px; }
+.portal-help summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  list-style: none;
+  margin-inline-start: auto;
+  width: max-content;
+  min-height: 46px;
+  padding: 0 10px;
+  color: var(--navy);
+  font-size: .875rem;
+  font-weight: 650;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.portal-help summary::-webkit-details-marker { display: none; }
+.portal-help summary::after {
+  content: "";
+  height: 6px;
+  width: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  margin-top: -3px;
+}
+.portal-help[open] summary::after { transform: rotate(225deg); margin-top: 3px; }
+.portal-help summary:hover { background: var(--paper); }
+.portal-help-panel {
+  max-width: 520px;
+  margin: 0 0 12px auto;
+  padding: 14px 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: .875rem;
+  overflow-wrap: anywhere;
+}
+.portal-help-panel p { margin: 0 0 8px; }
+.portal-help-panel a { display: inline-flex; align-items: center; min-height: 44px; color: var(--navy); font-weight: 650; text-underline-offset: 3px; }
+:where(a, summary):focus-visible { outline: 2px solid #a86800; outline-offset: 2px; }
+#portalFrame {
+  flex: 1 1 0;
+  min-height: 240px;
+  display: flex;
+  background: var(--paper);
+}
+#portalFrame iframe { display: block; flex: 1 1 auto; width: 100%; min-width: 0; height: 100%; border: 0; background: #fff; }
+#portalFrame noscript { padding: 20px; }
+@media (max-width: 360px) {
+  .portal-return { gap: 6px; font-size: .875rem; }
+  .portal-help summary { padding-inline: 4px; }
+}
