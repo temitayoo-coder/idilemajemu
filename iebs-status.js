@@ -1,6 +1,6 @@
 /* Only public edition availability is read; no credentials or applicant data. */
 (()=>{'use strict';
-const base="https://script.google.com/a/~/macros/s/AKfycbymZNMlwQTGDN-zTk3Fm-uFe7xsUEsmnxui54JrafdFcHUGfEoTLxl4_FEL3_UAg_hDQw/exec";
+const base="https://script.google.com/macros/s/AKfycbymZNMlwQTGDN-zTk3Fm-uFe7xsUEsmnxui54JrafdFcHUGfEoTLxl4_FEL3_UAg_hDQw/exec";
 const status=document.getElementById('iebs-status'), rehearsal=document.getElementById('iebs-rehearsal-status'), button=document.getElementById('iebs-new'), note=document.getElementById('iebs-new-note');
 if(!status||!rehearsal||!button||!note)return;
 let target=null;
