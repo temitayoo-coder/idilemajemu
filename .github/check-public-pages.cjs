@@ -6,8 +6,8 @@ const root='https://www.idilemajemufoundation.com';
 const map=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>{
   assert(m[1].startsWith(root+'/'));return m[1].slice(root.length);
 }).sort();
-const excluded=['iebs-access.html','trustees.html','news-iebs-2026.html','institutional-management.html','iebs-embed-test.html','iebs-portal.html','alumni-portal.html','academy-portal.html','iebs-tracking.html','portal-access-test.html','iebs-management.html','iebs-start.html','iebs-awardee.html'];
-for(const f of ['institutional-management.html','iebs-embed-test.html','iebs-portal.html','alumni-portal.html','academy-portal.html','iebs-tracking.html','portal-access-test.html','iebs-management.html','iebs-start.html','iebs-awardee.html']){
+const excluded=['iebs-access.html','trustees.html','news-iebs-2026.html','institutional-management.html','iebs-embed-test.html','iebs-portal.html','alumni-portal.html','academy-portal.html','iebs-tracking.html','portal-access-test.html','iebs-management.html','iebs-start.html','iebs-awardee.html','financial-management.html'];
+for(const f of ['institutional-management.html','iebs-embed-test.html','iebs-portal.html','alumni-portal.html','academy-portal.html','iebs-tracking.html','portal-access-test.html','iebs-management.html','iebs-start.html','iebs-awardee.html','financial-management.html']){
  assert(/<meta\b[^>]*\bname=["']robots["'][^>]*\bcontent=["']noindex|<meta\b[^>]*\bcontent=["']noindex[^>]*\bname=["']robots["']/i.test(read(f)),f+' must remain noindex');
 }
 const all=fs.readdirSync('.',{recursive:true}).filter(f=>/\.html?$/i.test(f)&&!f.startsWith('.git/'));
@@ -48,7 +48,7 @@ for(const p of [...map,'/index.html',...map.filter(x=>x.endsWith('.html')).map(x
  assert.equal(t.hits().length,3);assert(!JSON.stringify(t.ctx.dataLayer).includes('private'));
  t.buttons.decline();t.click('/alumni');assert.equal(t.hits().length,3);
 }
-for(const p of [...excluded.map(f=>'/'+f),'/institutional-management','/iebs-embed-test','/iebs','/apply','/track','/alumni','/awardees','/admin','/missing.html']){
+for(const p of [...excluded.map(f=>'/'+f),'/institutional-management','/iebs-embed-test','/iebs','/apply','/track','/alumni','/awardees','/financial-management','/iebs-start','/iebs-management','/iebs-portal','/admin','/missing.html']){
  const t=simulate(p);assert.equal(t.panels.length,0,p);assert.equal(t.scripts.length,0);
 }
 assert.equal(simulate('/','','example.org').panels.length,0);
@@ -57,3 +57,20 @@ for(const q of ['?utm_campaign=private','?utm_source=newsletter&utm_medium=email
  const t=simulate('/',q);t.buttons.accept();assert(!JSON.stringify(t.ctx.dataLayer).includes('campaign_name'));
 }
 console.log('Passed public page, privacy, click and campaign checks for '+map.length+' pages.');
+
+// Protected portal wrappers: view selection cannot change deployment, embed mode,
+// or pass unrelated parameters. Duplicated and unrecognised views use route defaults.
+const iebsViews={'iebs-portal.html':'','iebs-start.html':'new','iebs-tracking.html':'track','iebs-awardee.html':'awardee','iebs-management.html':'staff'};
+for(const [file,defaultView] of Object.entries(iebsViews)){
+ const html=read(file),script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+ const base=html.match(/href="(https:\/\/script\.google\.com\/macros\/s\/[^"]+?\/exec)(?:\?[^"]*)?"/)[1];
+ for(const [search,expected] of [['',defaultView],['?view=track','track'],['?view=awardee','awardee'],['?view=new','new'],['?view=staff','staff'],['?view=bad',defaultView],['?view=track&view=staff',defaultView],['?view=staff&embed=0&token=private','staff'],['?view=https%3A%2F%2Fevil.example',defaultView]]){
+  const direct={},frame={};let appended=false;
+  Object.defineProperty(frame,'src',{set(v){assert.equal(this.credentialless,true,file+' credentialless before src');this.url=v;}});
+  vm.runInNewContext(script,{URLSearchParams,location:{search},document:{createElement:()=>frame,getElementById:id=>id==='directPortal'?direct:{appendChild:f=>{assert.equal(f,frame);appended=true;}}}});
+  assert(appended,file);
+  assert.equal(frame.url,base+'?embed=1'+(expected?'&view='+expected:''));
+  assert.equal(direct.href,base+(expected?'?view='+expected:''));
+ }
+}
+console.log('Protected IEBS view/default and fallback checks passed.');

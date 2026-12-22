@@ -128,9 +128,23 @@
       "statusCode": 302
     },
     {
+      "route": "/financial-management.html",
+      "headers": {
+        "X-Frame-Options": "DENY",
+        "Content-Security-Policy": "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; frame-src https://script.google.com https://*.googleusercontent.com",
+        "X-Robots-Tag": "noindex, nofollow",
+        "Cache-Control": "no-store"
+      }
+    },
+    {
       "route": "/financial-management",
-      "redirect": "https://script.google.com/a/macros/idilemajemufoundation.com/s/AKfycbyWjxx-yDXGKoDQPQYeleAcAuDOWnzkGp5JcAjkqGoFZvrVOtDHHY5n2tJ1z5Cn1WNU/exec",
-      "statusCode": 302
+      "rewrite": "/financial-management.html",
+      "headers": {
+        "X-Frame-Options": "DENY",
+        "Content-Security-Policy": "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; frame-src https://script.google.com https://*.googleusercontent.com",
+        "X-Robots-Tag": "noindex, nofollow",
+        "Cache-Control": "no-store"
+      }
     },
     {
       "route": "/iebs-start.html",
