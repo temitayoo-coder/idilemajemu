@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Portal access test (temporary) | Ìdílé Májẹ̀mú Foundation</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;padding:12px;font:16px system-ui,sans-serif;color:#211d70;background:#f8f5ef}
+    h1{font-size:1.2rem;margin:0 0 8px}
+    p{margin:8px 0;overflow-wrap:anywhere}
+    .controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+    button{font:inherit;min-height:44px;padding:8px 12px;border:1px solid #211d70;border-radius:6px;background:white;color:#211d70;text-align:left;cursor:pointer}
+    button[aria-pressed="true"]{background:#211d70;color:white}
+    button:focus-visible,a:focus-visible{outline:3px solid #ad8500;outline-offset:3px}
+    a{color:#211d70;text-underline-offset:3px}
+    iframe{display:block;background:white}
+  </style>
+</head>
+<body>
+  <h1>Portal access test (temporary)</h1>
+  <p id="cap"></p>
+  <p id="browserWarning" hidden>Please update your browser if protected frames are not supported and the portal does not load.</p>
+  <div class="controls" aria-label="Select a portal test">
+    <button type="button" data-test="A" aria-pressed="false">A. IEBS application portal (production)</button>
+    <button type="button" data-test="B" aria-pressed="false">B. IEBS management portal (production)</button>
+    <button type="button" data-test="C" aria-pressed="false">C. IEBS QA portal (synthetic: OTP and upload tests)</button>
+    <button type="button" data-test="D" aria-pressed="false">D. Control — expected to fail on phones with several Google accounts</button>
+  </div>
+  <div id="frameBox"></div>
+  <p><a id="direct" href="https://script.google.com/macros/s/AKfycbymZNMlwQTGDN-zTk3Fm-uFe7xsUEsmnxui54JrafdFcHUGfEoTLxl4_FEL3_UAg_hDQw/exec" target="_blank" rel="noopener">Open this portal in a new tab</a></p>
+  <script>
+    (function () {
+      var supported = 'credentialless' in HTMLIFrameElement.prototype;
+      document.getElementById('cap').textContent =
+        'Protected frame support: ' + (supported ? 'yes' : 'no') + ' · ' + navigator.userAgent;
+      if (!supported && /(?:Chrome|Chromium|Edg|SamsungBrowser)\//.test(navigator.userAgent) && !/iPhone|iPad|iPod/.test(navigator.userAgent)) {
+        document.getElementById('browserWarning').hidden = false;
+      }
+      var production = 'https://script.google.com/macros/s/AKfycbymZNMlwQTGDN-zTk3Fm-uFe7xsUEsmnxui54JrafdFcHUGfEoTLxl4_FEL3_UAg_hDQw/exec';
+      var qa = 'https://script.google.com/macros/s/AKfycbzBwX1T2tJ91CYC-GzoD6_x5PSyLdGsNS-GnZGjPD8IwOjxmjdR5yho_-L8wC18f7f8/exec';
+      var tests = {
+        A: [production + '?embed=1', true, production],
+        B: [production + '?embed=1&view=staff', true, production],
+        C: [qa + '?embed=1', true, qa],
+        D: [production + '?embed=1', false, production]
+      };
+      window.loadPortal = function (src, protectedFrame, direct) {
+        var box = document.getElementById('frameBox');
+        box.textContent = '';
+        var f = document.createElement('iframe');
+        if (protectedFrame) f.credentialless = true; // MUST be set before src
+        f.title = 'Foundation portal';
+        f.style.cssText = 'width:100%;height:calc(100vh - 140px);min-height:640px;border:1px solid #d8d2c4;border-radius:8px';
+        f.src = src;
+        box.appendChild(f);
+        document.getElementById('direct').href = direct;
+      };
+      var buttons = document.querySelectorAll('button[data-test]');
+      buttons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          buttons.forEach(function (other) {
+            other.setAttribute('aria-pressed', String(other === button));
+          });
+          window.loadPortal.apply(null, tests[button.dataset.test]);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
